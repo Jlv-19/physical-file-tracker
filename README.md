@@ -1,4 +1,10 @@
 # physical-file-tracker
+.
+Trial V 0.5 25-12-2026
+Seperate Pages for Tracking
+.
+.
+
 Trial V 0.2 25-12-2026
 Supabase added
 Database Created
