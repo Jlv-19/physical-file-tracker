@@ -5,9 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#123b63">
+
   <title>Physical File Tracker</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header>
@@ -15,75 +18,184 @@
   <p>Application Receipt & Return Management</p>
 </header>
 
-<nav>
-  <button onclick="showPage('dashboard')">Dashboard</button>
-  <button onclick="showPage('add')">Receive File</button>
-  <button onclick="showPage('records')">File Records</button>
-</nav>
+<!-- ADMIN LOGIN PAGE -->
+<section id="loginPage" class="page"
+  style="max-width:450px;margin:30px auto;">
 
-<main>
+  <h2>Administrator Login</h2>
 
-<section id="dashboard" class="page">
-  <h2>Dashboard</h2>
-  <div class="stats">
-    <div class="stat">
-      <span>Total Received</span>
-      <h2 id="total">0</h2>
-    </div>
-    <div class="stat">
-      <span>Pending</span>
-      <h2 id="pending">0</h2>
-    </div>
-    <div class="stat">
-      <span>Returned</span>
-      <h2 id="returned">0</h2>
-    </div>
-  </div>
-  <h3>Recent Applications</h3>
-  <div id="recent"></div>
-</section>
+  <form id="loginForm">
 
-<section id="add" class="page hidden">
-  <h2>Receive New Application</h2>
+    <label>Email Address</label>
+    <input
+      id="loginEmail"
+      type="email"
+      required
+      placeholder="Your registered email"
+      autocomplete="username"
+    >
 
-  <form id="fileForm">
-    <label>Staff Name</label>
-    <input id="staff" required placeholder="Enter staff name">
-
-    <label>WhatsApp Number</label>
-    <input id="phone" required placeholder="919876543210"
-      inputmode="numeric">
-
-    <label>Society Name</label>
-    <input id="society" required placeholder="Enter society name">
-
-    <label>Application Type</label>
-    <input id="type" required placeholder="Enter application type">
-
-    <label>Description / Remarks</label>
-    <textarea id="remarks" placeholder="Optional details"></textarea>
+    <label>Password</label>
+    <input
+      id="loginPassword"
+      type="password"
+      required
+      placeholder="Your password"
+      autocomplete="current-password"
+    >
 
     <button type="submit" class="primary">
-      Receive Application
+      Login
     </button>
+
+    <p id="loginMessage"></p>
+
   </form>
 </section>
 
-<section id="records" class="page hidden">
-  <h2>Application Records</h2>
-  <input id="search" placeholder="Search staff, society or reference..."
-    oninput="renderRecords()">
-  <div id="recordList"></div>
-</section>
 
-</main>
+<!-- ADMIN APPLICATION AREA -->
+<div id="appShell" hidden>
 
-<footer>
-  Physical File Transfer Management System
-</footer>
+  <!-- NAVIGATION -->
+  <nav>
+
+    <button onclick="showPage('dashboard')">
+      Dashboard
+    </button>
+
+    <button onclick="showPage('add')">
+      Receive File
+    </button>
+
+    <button onclick="showPage('records')">
+      File Records
+    </button>
+
+    <button onclick="logoutAdmin()">
+      Logout
+    </button>
+
+  </nav>
+
+
+  <main>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+
+      <h2>Dashboard</h2>
+
+      <div class="stats">
+
+        <div class="stat">
+          <span>Total Received</span>
+          <h2 id="total">0</h2>
+        </div>
+
+        <div class="stat">
+          <span>Pending</span>
+          <h2 id="pending">0</h2>
+        </div>
+
+        <div class="stat">
+          <span>Returned</span>
+          <h2 id="returned">0</h2>
+        </div>
+
+      </div>
+
+      <h3>Recent Applications</h3>
+
+      <div id="recent"></div>
+
+    </section>
+
+
+    <!-- RECEIVE NEW APPLICATION -->
+    <section id="add" class="page hidden">
+
+      <h2>Receive New Application</h2>
+
+      <form id="fileForm">
+
+        <label>Staff Name</label>
+        <input
+          id="staff"
+          required
+          placeholder="Enter staff name"
+        >
+
+        <label>WhatsApp Number</label>
+        <input
+          id="phone"
+          required
+          placeholder="919876543210"
+          inputmode="numeric"
+        >
+
+        <label>Society Name</label>
+        <input
+          id="society"
+          required
+          placeholder="Enter society name"
+        >
+
+        <label>Application Type</label>
+        <input
+          id="type"
+          required
+          placeholder="Enter application type"
+        >
+
+        <label>Description / Remarks</label>
+        <textarea
+          id="remarks"
+          placeholder="Optional details"
+        ></textarea>
+
+        <button type="submit" class="primary">
+          Receive Application
+        </button>
+
+      </form>
+
+    </section>
+
+
+    <!-- APPLICATION RECORDS -->
+    <section id="records" class="page hidden">
+
+      <h2>Application Records</h2>
+
+      <input
+        id="search"
+        placeholder="Search staff, society or reference..."
+        oninput="renderRecords()"
+      >
+
+      <div id="recordList"></div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    Physical File Transfer Management System
+  </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT LIBRARIES -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script src="supabase.js"></script>
+
+<script src="auth.js"></script>
+
 <script src="script.js"></script>
+
 </body>
 </html>
