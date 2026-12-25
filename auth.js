@@ -1,49 +1,73 @@
 
+// ==========================================
+// AUTHENTICATION AND PAGE ROUTING
+// ==========================================
+
 async function checkAdmin() {
   const loginPage = document.getElementById("loginPage");
   const appShell = document.getElementById("appShell");
+  const staffPage = document.getElementById("staffPage");
 
-  loginPage.hidden = false;
-  appShell.hidden = true;
+  // Staff tracking link uses a URL fragment
+  const match = location.hash.match(/^#staff=([a-f0-9]{64})$/);
 
-if (typeof loadApplications === "function") {
-  await loadApplications();
-}
+  if (match) {
+    loginPage.hidden = true;
+    appShell.hidden = true;
+    staffPage.hidden = false;
 
-  const { data: sessionData, error: sessionError } =
-    await supabaseClient.auth.getSession();
+    const token = match[1];
 
-  if (sessionError) {
-    document.getElementById("loginMessage").textContent =
-      sessionError.message;
+    // Remove token from visible address after capturing it
+    history.replaceState(null, "", location.pathname + location.search);
+
+    await loadStaffTracking(token);
     return;
   }
 
-  const session = sessionData.session;
+  // Ordinary administrator access
+  staffPage.hidden = true;
+  loginPage.hidden = false;
+  appShell.hidden = true;
 
-  if (!session) return;
+  const { data, error } =
+    await supabaseClient.auth.getSession();
 
-  const { data: admin, error } = await supabaseClient
-    .from("admin_users")
-    .select("id")
-    .eq("id", session.user.id)
-    .maybeSingle();
+  if (error) {
+    document.getElementById("loginMessage").textContent =
+      error.message;
+    return;
+  }
 
-  if (error || !admin) {
+  if (!data.session) return;
+
+  const { data: admin, error: adminError } =
+    await supabaseClient
+      .from("admin_users")
+      .select("id")
+      .eq("id", data.session.user.id)
+      .maybeSingle();
+
+  if (adminError || !admin) {
     await supabaseClient.auth.signOut();
+
     document.getElementById("loginMessage").textContent =
       "Administrator access not authorized.";
+
     return;
   }
 
   loginPage.hidden = true;
   appShell.hidden = false;
+
+  await loadApplications();
+  await loadStaffList();
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
-  const form = document.getElementById("loginForm");
-
-  form.addEventListener("submit", async (e) => {
+// Login form
+document.getElementById("loginForm").addEventListener(
+  "submit",
+  async function(e) {
     e.preventDefault();
 
     const email =
@@ -68,21 +92,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     await checkAdmin();
+  }
+);
 
-    if (!document.getElementById("appShell").hidden) {
-      message.textContent = "";
-    }
-  });
-
-  await checkAdmin();
-
-  supabaseClient.auth.onAuthStateChange((event) => {
-    if (event === "SIGNED_OUT") {
-      checkAdmin();
-    }
-  });
-});
-
+// Logout
 async function logoutAdmin() {
   const { error } = await supabaseClient.auth.signOut();
 
@@ -93,3 +106,13 @@ async function logoutAdmin() {
 
   location.reload();
 }
+
+// Initialize
+document.addEventListener("DOMContentLoaded", checkAdmin);
+
+// Handle logout in other tabs or session changes
+supabaseClient.auth.onAuthStateChange((event) => {
+  if (event === "SIGNED_OUT") {
+    location.reload();
+  }
+});
