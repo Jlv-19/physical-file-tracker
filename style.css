@@ -195,3 +195,27 @@ footer {
     font-size: 12px;
   }
 }
+#staffPage {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #0000000c;
+}
+
+#staffLinkResult {
+  margin-top: 20px;
+  background: #edf4fc;
+}
+
+#staffApplicationList {
+  margin-top: 15px;
+}
+
+#staffError {
+  color: #b45309;
+  margin-top: 15px;
+}
+
+#staffManagement {
+  margin-top: 20px;
+}
