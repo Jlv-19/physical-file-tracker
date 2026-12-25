@@ -244,6 +244,53 @@
 </section>
 
 
+<!-- PUBLIC STAFF TRACKING PAGE -->
+<section id="staffPage" class="page"
+  style="max-width:950px;margin:25px auto;" hidden>
+
+  <h2>📁 My File Tracking</h2>
+
+  <p id="staffWelcome">Loading your records...</p>
+
+  <div class="stats">
+
+    <div class="stat">
+      <span>Total Files</span>
+      <h2 id="staffTotal">0</h2>
+    </div>
+
+    <div class="stat">
+      <span>Pending Files</span>
+      <h2 id="staffPending">0</h2>
+    </div>
+
+    <div class="stat">
+      <span>Returned Files</span>
+      <h2 id="staffReturned">0</h2>
+    </div>
+
+  </div>
+
+  <h3>My Applications</h3>
+
+  <div class="actions">
+    <button onclick="filterStaffFiles('All')">
+      All
+    </button>
+    <button onclick="filterStaffFiles('Pending')">
+      Pending
+    </button>
+    <button onclick="filterStaffFiles('Returned')">
+      Returned
+    </button>
+  </div>
+
+  <div id="staffApplicationList"></div>
+
+  <p id="staffError"></p>
+
+</section>
+
 
 <!-- JAVASCRIPT LIBRARIES -->
 
