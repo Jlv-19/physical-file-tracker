@@ -6,6 +6,10 @@ async function checkAdmin() {
   loginPage.hidden = false;
   appShell.hidden = true;
 
+if (typeof loadApplications === "function") {
+  await loadApplications();
+}
+
   const { data: sessionData, error: sessionError } =
     await supabaseClient.auth.getSession();
 
