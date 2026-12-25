@@ -76,6 +76,10 @@
       Logout
     </button>
 
+    <button onclick="showPage('staffManagement')">
+  Staff Management
+</button>
+
   </nav>
 
 
@@ -185,6 +189,60 @@
   </footer>
 
 </div>
+
+  
+<!-- STAFF MANAGEMENT -->
+<section id="staffManagement" class="page hidden">
+
+  <h2>Staff Management</h2>
+
+  <h3>Add New Staff</h3>
+
+  <form id="staffForm">
+
+    <label>Staff Name</label>
+    <input id="newStaffName" required
+      placeholder="Enter staff name">
+
+    <label>WhatsApp Number</label>
+    <input id="newStaffPhone" required
+      inputmode="numeric"
+      placeholder="919876543210">
+
+    <button type="submit" class="primary">
+      Add Staff & Generate Tracking Link
+    </button>
+
+  </form>
+
+  <h3>Registered Staff</h3>
+
+  <div id="staffList">
+    Loading staff...
+  </div>
+
+  <div id="staffLinkResult" hidden class="record">
+    <h3>Staff Tracking Link</h3>
+    <input id="generatedStaffLink" readonly>
+
+    <div class="actions">
+      <button type="button" onclick="copyStaffLink()">
+        Copy Link
+      </button>
+
+      <button type="button" class="whatsapp"
+        onclick="shareStaffLink()">
+        Share WhatsApp
+      </button>
+    </div>
+
+    <p class="pending">
+      Save this link. It is shown only when generated.
+    </p>
+  </div>
+
+</section>
+
 
 
 <!-- JAVASCRIPT LIBRARIES -->
