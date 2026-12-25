@@ -205,7 +205,21 @@ This is to acknowledge receipt of the physical application.`;
 
       await loadApplications();
 
-      showPage("dashboard");
+      function showPage(page) {
+  document.querySelectorAll("#appShell .page").forEach(p => {
+    p.classList.add("hidden");
+  });
+
+  document.getElementById(page).classList.remove("hidden");
+
+  if (page === "dashboard" || page === "records") {
+    loadApplications();
+  }
+
+  if (page === "staffManagement") {
+    loadStaffList();
+  }
+}
 
       alert("Application saved successfully!");
 
