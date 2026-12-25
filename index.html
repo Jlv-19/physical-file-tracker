@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b63">
+  <title>Physical File Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>📁 Physical File Tracker</h2>
+  <p>Application Receipt & Return Management</p>
+</header>
+
+<nav>
+  <button onclick="showPage('dashboard')">Dashboard</button>
+  <button onclick="showPage('add')">Receive File</button>
+  <button onclick="showPage('records')">File Records</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="page">
+  <h2>Dashboard</h2>
+  <div class="stats">
+    <div class="stat">
+      <span>Total Received</span>
+      <h2 id="total">0</h2>
+    </div>
+    <div class="stat">
+      <span>Pending</span>
+      <h2 id="pending">0</h2>
+    </div>
+    <div class="stat">
+      <span>Returned</span>
+      <h2 id="returned">0</h2>
+    </div>
+  </div>
+  <h3>Recent Applications</h3>
+  <div id="recent"></div>
+</section>
+
+<section id="add" class="page hidden">
+  <h2>Receive New Application</h2>
+
+  <form id="fileForm">
+    <label>Staff Name</label>
+    <input id="staff" required placeholder="Enter staff name">
+
+    <label>WhatsApp Number</label>
+    <input id="phone" required placeholder="919876543210"
+      inputmode="numeric">
+
+    <label>Society Name</label>
+    <input id="society" required placeholder="Enter society name">
+
+    <label>Application Type</label>
+    <input id="type" required placeholder="Enter application type">
+
+    <label>Description / Remarks</label>
+    <textarea id="remarks" placeholder="Optional details"></textarea>
+
+    <button type="submit" class="primary">
+      Receive Application
+    </button>
+  </form>
+</section>
+
+<section id="records" class="page hidden">
+  <h2>Application Records</h2>
+  <input id="search" placeholder="Search staff, society or reference..."
+    oninput="renderRecords()">
+  <div id="recordList"></div>
+</section>
+
+</main>
+
+<footer>
+  Physical File Transfer Management System
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
